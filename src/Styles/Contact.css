@@ -55,6 +55,13 @@
   .container-map h1 {
     text-align: center;
   }
+
+  .error {
+    color: rgb(188, 8, 8);
+    font-size: 17px;
+    margin-top: 5px;
+    margin-left: 22%;
+  }
   
   /* Media query for smaller screens */
   @media only screen and (max-width: 768px) {

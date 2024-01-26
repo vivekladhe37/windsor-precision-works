@@ -10,6 +10,14 @@ function Contact() {
     cuabout: "",
   });
 
+  const [formErrors, setFormErrors] = useState({
+    cuname: "",
+    coname: "",
+    conumber: "",
+    cuemail: "",
+    cuabout: "",
+  });
+
   const [isLoading, setIsLoading] = useState(false);
 
   const handleChange = (e) => {
@@ -17,10 +25,66 @@ function Contact() {
       ...formData,
       [e.target.name]: e.target.value,
     });
+
+    // Clear the error message when the user starts typing
+    setFormErrors({
+      ...formErrors,
+      [e.target.name]: "",
+    });
+  };
+
+  const validateForm = () => {
+    let isValid = true;
+    const newFormErrors = {};
+
+    // Basic validation, you can add more complex validation as needed
+    if (formData.cuname.trim() === "") {
+      newFormErrors.cuname = "Name is required";
+      isValid = false;
+    }
+
+    if (formData.coname.trim() === "") {
+      newFormErrors.coname = "Company name is required";
+      isValid = false;
+    }
+
+    const contactNumberRegex = /^\d+$/;
+
+    if (formData.conumber.trim() === "") {
+      newFormErrors.conumber = "Contact number is required";
+      isValid = false;
+    } else if (!contactNumberRegex.test(formData.conumber.trim())) {
+      newFormErrors.conumber = "Contact number must contain only numbers";
+      isValid = false;
+    } else if (formData.conumber.trim().length !== 10) {
+      newFormErrors.conumber = "Contact number must be 10 digits long";
+      isValid = false;
+    }
+
+    if (!formData.cuemail.trim()) {
+      newFormErrors.cuemail = "Email is required";
+      isValid = false;
+    } else if (!/\S+@\S+\.\S+/.test(formData.cuemail.trim())) {
+      newFormErrors.cuemail = "Invalid email address";
+      isValid = false;
+    }
+
+    if (formData.cuabout.trim() === "") {
+      newFormErrors.cuabout = "Query is required";
+      isValid = false;
+    }
+
+    setFormErrors(newFormErrors);
+
+    return isValid;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (!validateForm()) {
+      return;
+    }
 
     setIsLoading(true);
 
@@ -66,7 +130,10 @@ function Contact() {
           name="cuname"
           value={formData.cuname}
           onChange={handleChange}
-        ></input>
+        />
+        {formErrors.cuname && (
+          <span className="error">{formErrors.cuname}</span>
+        )}
 
         <input
           type="text"
@@ -75,7 +142,10 @@ function Contact() {
           name="coname"
           value={formData.coname}
           onChange={handleChange}
-        ></input>
+        />
+        {formErrors.coname && (
+          <span className="error">{formErrors.coname}</span>
+        )}
 
         <input
           type="text"
@@ -84,7 +154,10 @@ function Contact() {
           name="conumber"
           value={formData.conumber}
           onChange={handleChange}
-        ></input>
+        />
+        {formErrors.conumber && (
+          <span className="error">{formErrors.conumber}</span>
+        )}
 
         <input
           type="text"
@@ -93,7 +166,10 @@ function Contact() {
           name="cuemail"
           value={formData.cuemail}
           onChange={handleChange}
-        ></input>
+        />
+        {formErrors.cuemail && (
+          <span className="error">{formErrors.cuemail}</span>
+        )}
 
         <input
           type="text"
@@ -102,7 +178,10 @@ function Contact() {
           name="cuabout"
           value={formData.cuabout}
           onChange={handleChange}
-        ></input>
+        />
+        {formErrors.cuabout && (
+          <span className="error">{formErrors.cuabout}</span>
+        )}
 
         <input
           type="submit"
@@ -110,7 +189,7 @@ function Contact() {
           name="cusubmit"
           value="Submit"
           disabled={isLoading}
-        ></input>
+        />
       </form>
 
       <div className="location">
