@@ -36,9 +36,6 @@ function Navbar() {
           <Link to="/services" onClick={closeNavbar}>
             Services
           </Link>
-          <Link to="/capabilities" onClick={closeNavbar}>
-            Capabilities
-          </Link>
           <Link to="/industries" onClick={closeNavbar}>
             Industries We Serve
           </Link>

@@ -1,7 +1,12 @@
 /* General Styles */
 h1 {
+    padding-top: 3%;
     text-align: center;
+    font-family: Arial, sans-serif;
+    color: #333;
 }
+
+
 
 /* Capabilities Section */
 .capabilities {
@@ -9,18 +14,19 @@ h1 {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 40px 20px; /* Increased padding for better spacing */
+    padding: 40px 20px;
 }
 
 .capabilities-text,
 .capabilities-image {
     width: 100%;
-    max-width: 800px; /* Increased max-width for larger screens */
+    max-width: 800px;
     padding: 20px;
     margin: 20px 0;
-    border: 2px solid #333; /* Use a darker border color for better contrast */
-    border-radius: 8px; /* Add border-radius for a softer look */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add a subtle box shadow for elevation */
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: #f9f9f9;
 }
 
 .capabilities-image {
@@ -32,7 +38,7 @@ h1 {
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 8px; /* Apply border-radius to images */
+    border-radius: 8px;
 }
 
 /* CNC Machines Section */
@@ -41,29 +47,34 @@ h1 {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 40px 20px; /* Increased padding for better spacing */
+    padding: 40px 20px;
 }
 
 .cnc-machines-text {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: left;
     justify-content: center;
     padding: 20px;
     margin: 20px 0;
-    border: 2px solid #333; /* Use a darker border color for better contrast */
-    border-radius: 8px; /* Add border-radius for a softer look */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add a subtle box shadow for elevation */
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: #f9f9f9;
 }
 
 .cnc-machines-text-1-2-3,
 .cnc-machines-text-4-5 {
-    margin: 20px 0; /* Adjust the margin value to make the sections closer */
+    margin: 20px 0;
 }
 
 .cnc-machines-text-1-2-3 div,
 .cnc-machines-text-4-5 div {
-    margin: 10px 0; /* Adjust the margin value to make the inner divs closer */
+    margin: 10px 0;
+}
+
+.cnc-machines-text h1 {
+    padding-bottom: 3%;
 }
 
 /* Responsive Styles */
@@ -90,13 +101,13 @@ h1 {
 
     .cnc-machines-text-1-2-3 div,
     .cnc-machines-text-4-5 div {
-        margin: 10px 0; /* Adjust the margin value to make the inner divs closer */
+        margin: 10px 0;
     }
 }
 
 /* Tools and Equipment Section */
 .tools-equipment-section {
-    padding: 40px 20px; /* Increased padding for better spacing */
+    padding: 40px 20px;
 }
 
 .get-in-touch {
@@ -104,7 +115,7 @@ h1 {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 40px 20px; /* Increased padding for better spacing */
+    padding: 40px 20px;
     margin: 20px 0;
     text-align: center;
     position: relative;
@@ -119,9 +130,20 @@ h1 {
 
 .contact-us {
     margin-top: 40px;
-    border-top: 2px solid #333; /* Use a darker border color for better contrast */
-    padding-top: 40px;max-width: 1160px;
+    border-top: 2px solid #ddd;
+    padding-top: 40px;
+    max-width: 1160px;
     margin-left: auto;
     margin-right: auto;
-  }
-  
+}
+
+/* Additional Styles */
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+ul li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
