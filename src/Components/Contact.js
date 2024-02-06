@@ -88,27 +88,34 @@ function Contact() {
 
     setIsLoading(true);
 
-    console.log("Form Data:", formData);
+    //console.log("Form Data:", formData);
 
     // Assuming the Express server is running on port 3000
-    const serverUrl = "http://localhost:3000/contact";
+    const serverUrl =
+      "https://rox0oo6f4k.execute-api.ca-central-1.amazonaws.com/sendEmail";
 
     try {
-      const response = await fetch(serverUrl, {
+      await fetch(serverUrl, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(formData),
-      });
-
-      if (response.ok) {
-        alert("Form submitted successfully!");
-      } else {
-        alert("Error submitting form. Please try again later.");
-      }
+      })
+        .then((response) => {
+          console.log(response);
+          if (response.status === 200) {
+            alert("Form submitted successfully!");
+          } else {
+            alert("Error submitting form. Please try again later.");
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+        });
     } catch (error) {
-      alert("Network error. Please try again later.");
+      //alert("Network error. Please try again later.");
+      console.log(error);
     } finally {
       setIsLoading(false);
     }
