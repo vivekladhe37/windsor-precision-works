@@ -5,7 +5,9 @@ import cncturning from "../Images/cnc-turning.jpeg";
 import manualturning from "../Images/manual-turning.jpeg";
 import materialexpertise from "../Images/material-expertise.jpeg";
 import prototypemachining from "../Images/prototype-machining.jpeg";
-import largesmallbatch from "../Images/large-small-batch.jpeg";
+import largesmallbatch from "../Images/large-small-batch.jpg";
+import outsourcedcapabilities from "../Images/outsourced_capabilities.jpg";
+import qualitycontrol from "../Images/quality_control.jpg";
 
 function Services() {
   const [loaded, setLoaded] = useState(false);
@@ -16,6 +18,15 @@ function Services() {
 
   return (
     <div className={`industries ${loaded ? "loaded" : ""}`}>
+      <div className="services-intro">
+        <h3>
+          We work with clients of all types starting from a basic idea all the
+          way to production. We specialize in high precision design and
+          machining from scratch. Our team uses the industry standard CAD-CAM
+          software to precisely program your parts for production. CNC Machining
+          delivers superior, precision machined products to your specifications.
+        </h3>
+      </div>
       <div className="industries-container-first">
         <div className="industries-container-item">
           <img src={cncturning} alt="first-industry"></img>
@@ -138,6 +149,79 @@ function Services() {
                   Customized tooling solutions for different material
                   requirements.
                 </strong>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div className="industries-container-third">
+        <div className="industries-container-item">
+          <img src={qualitycontrol} alt="seventh-industry"></img>
+          <div className="industries-container-text">
+            <h1>QUALITY CONTROL</h1>
+
+            <ul>
+              <li>
+                <strong>
+                  Various quality control processes ensure customer satisfaction
+                </strong>
+              </li>
+              <li>
+                <strong>In-process and post machining QC</strong>
+              </li>
+              <li>
+                <strong>Multistage inspection reports</strong>
+              </li>
+              <li>
+                <strong>CMM validation</strong>
+              </li>
+              <li>
+                <strong>Post coating and finishing QC</strong>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="industries-container-item">
+          <img src={outsourcedcapabilities} alt="eighth-industry"></img>
+          <div className="industries-container-text">
+            <h1>OUTSOURCED CAPABILITIES</h1>
+
+            <ul>
+              <li>
+                <strong>
+                  When your project requires some extra finishing work
+                </strong>
+              </li>
+              <li>
+                <strong>Laser cutting & etching</strong>
+              </li>
+
+              <li>
+                <strong>Waterjet cutting</strong>
+              </li>
+              <li>
+                <strong>Wire EDM Services</strong>
+              </li>
+              <li>
+                <strong>3D Printing</strong>
+              </li>
+              <li>
+                <strong>Fabrication</strong>
+              </li>
+              <li>
+                <strong>Anodizing and Broaching</strong>
+              </li>
+              <li>
+                <strong>Chrome and Nickel plating</strong>
+              </li>
+              <li>
+                <strong>Gear cutting</strong>
+              </li>
+              <li>
+                <strong>Painting and powder coating</strong>
+              </li>
+              <li>
+                <strong>Heat treat and nitriding</strong>
               </li>
             </ul>
           </div>

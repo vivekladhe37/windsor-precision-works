@@ -33,6 +33,20 @@
   overflow: hidden;
 }
 
+.industries-container-third {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  padding-top: 40px;
+  overflow: hidden;
+}
+
+.services-intro{
+  padding-left: 12%;
+  padding-right: 12%;
+  text-align: justify;
+}
+
 .industries-container-text h1{
   font-size: 95%;
   padding-bottom: 4%;
