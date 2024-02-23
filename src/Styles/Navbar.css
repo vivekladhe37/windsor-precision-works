@@ -15,11 +15,11 @@
 
 body {
   font-family: 'Roboto', sans-serif;
-  background-image: url(../Images/capababilities_background.jpg);
   background-repeat: no-repeat;
   background-attachment: fixed;
   background-size: 100% 100%;
   position: relative;
+  background-color: #E8E8E8;
 }
 
 body::before {
@@ -95,14 +95,15 @@ header .nav-btn {
 
 .nav-email-link {
   background-color: rgb(115, 115, 164);
-  text-align: right;
-  vertical-align: middle;
-  height: 30px;
+  justify-content: flex-end;
+  height: 25px;
+  display: flex;
+  align-items: center;
 }
 
 .nav-email-link a {
   color: white;
-  margin-right: 30px;
+  margin-right: 1%;
 }
 
 @media only screen and (max-width: 768px) {
@@ -151,8 +152,16 @@ header .nav-btn {
     justify-content: left;
   }
 
+  .nav-email-link {
+    background-color: rgb(115, 115, 164);
+    justify-content: flex-end;
+    height: 25px;
+    display: flex;
+    align-items: center;
+  }
+  
   .nav-email-link a {
-    vertical-align: 50%;
-    margin-top: 10px;
+    color: white;
+    margin-right: 1%;
   }
 }

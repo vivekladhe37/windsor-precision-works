@@ -9,10 +9,13 @@ function Home() {
   return (
     <div className="home-container">
       {/* Video Section */}
-      <video className="cnc-intro-video" autoPlay muted loop>
-        <source src={cncvideo} type="video/mp4" />
-      </video>
-      <h2>CNC MACHINE WALKTHROUGH</h2>
+      <div className="video-container">
+        <video className="cnc-intro-video" autoPlay muted loop preload="auto">
+          <source src={cncvideo} type="video/mp4" />
+        </video>
+        <h2>CNC MACHINE WALKTHROUGH</h2>
+      </div>
+
       <div className="about-us">
         <h2>ABOUT US</h2>
         <div className="about-us-flexcontainer">

@@ -26,7 +26,9 @@ function Navbar() {
       </div>
       <header>
         <div className="nav-logo">
-          <img src={wpsLogo} alt="use alt text" />
+          <a href="/">
+            <img src={wpsLogo} alt="use alt text" />
+          </a>
         </div>
         {/* Navigation Links */}
         <nav ref={navRef} className={isNavOpen ? "nav-open" : ""}>

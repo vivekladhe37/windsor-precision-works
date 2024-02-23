@@ -88,34 +88,36 @@ function Contact() {
 
     setIsLoading(true);
 
-    //console.log("Form Data:", formData);
-
     // Assuming the Express server is running on port 3000
     const serverUrl =
       "https://rox0oo6f4k.execute-api.ca-central-1.amazonaws.com/sendEmail";
 
     try {
-      await fetch(serverUrl, {
+      const response = await fetch(serverUrl, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(formData),
-      })
-        .then((response) => {
-          console.log(response);
-          if (response.status === 200) {
-            alert("Form submitted successfully!");
-          } else {
-            alert("Error submitting form. Please try again later.");
-          }
-        })
-        .catch((error) => {
-          console.log(error);
+      });
+
+      if (response.status === 200) {
+        alert("Form submitted successfully!");
+
+        // Clear form data after successful submission
+        setFormData({
+          cuname: "",
+          coname: "",
+          conumber: "",
+          cuemail: "",
+          cuabout: "",
         });
+      } else {
+        alert("Error submitting form. Please try again later.");
+      }
     } catch (error) {
-      //alert("Network error. Please try again later.");
       console.log(error);
+      alert("Network error. Please try again later.");
     } finally {
       setIsLoading(false);
     }
@@ -123,72 +125,84 @@ function Contact() {
 
   return (
     <div className={`container-form ${isLoading ? "blur" : ""}`}>
+      <h2>CONTACT US</h2>
       {isLoading && (
         <div className="loader-container">
           <div className="loader"></div>
         </div>
       )}
-      <h1>INQUIRE</h1>
-      <form onSubmit={handleSubmit} className="form-group">
-        <input
-          type="text"
-          placeholder="Enter your name"
-          id="cuname"
-          name="cuname"
-          value={formData.cuname}
-          onChange={handleChange}
-        />
-        {formErrors.cuname && (
-          <span className="error">{formErrors.cuname}</span>
-        )}
 
-        <input
-          type="text"
-          placeholder="Company Name"
-          id="coname"
-          name="coname"
-          value={formData.coname}
-          onChange={handleChange}
-        />
-        {formErrors.coname && (
-          <span className="error">{formErrors.coname}</span>
-        )}
+      <form onSubmit={handleSubmit} class="form-group">
+        <div class="form-field">
+          <label htmlFor="cuname">Name:</label>
+          <input
+            type="text"
+            placeholder="Enter your name"
+            id="cuname"
+            name="cuname"
+            value={formData.cuname}
+            onChange={handleChange}
+          />
+          {formErrors.cuname && <span class="error">{formErrors.cuname}</span>}
+        </div>
 
-        <input
-          type="text"
-          placeholder="Enter your contact number"
-          id="conumber"
-          name="conumber"
-          value={formData.conumber}
-          onChange={handleChange}
-        />
-        {formErrors.conumber && (
-          <span className="error">{formErrors.conumber}</span>
-        )}
+        <div class="form-field">
+          <label htmlFor="coname">Company Name:</label>
+          <input
+            type="text"
+            placeholder="Company Name"
+            id="coname"
+            name="coname"
+            value={formData.coname}
+            onChange={handleChange}
+          />
+          {formErrors.coname && <span class="error">{formErrors.coname}</span>}
+        </div>
 
-        <input
-          type="text"
-          placeholder="Enter your email address"
-          id="cuemail"
-          name="cuemail"
-          value={formData.cuemail}
-          onChange={handleChange}
-        />
-        {formErrors.cuemail && (
-          <span className="error">{formErrors.cuemail}</span>
-        )}
+        <div class="form-field">
+          <label htmlFor="conumber">Contact Number:</label>
+          <input
+            type="text"
+            placeholder="Enter your contact number"
+            id="conumber"
+            name="conumber"
+            value={formData.conumber}
+            onChange={handleChange}
+          />
+          {formErrors.conumber && (
+            <span class="error">{formErrors.conumber}</span>
+          )}
+        </div>
 
-        <input
-          type="text"
-          placeholder="Enter your query"
-          id="cuabout"
-          name="cuabout"
-          value={formData.cuabout}
-          onChange={handleChange}
-        />
-        {formErrors.cuabout && (
-          <span className="error">{formErrors.cuabout}</span>
-        )}
+        <div class="form-field">
+          <label htmlFor="cuemail">Email Address:</label>
+          <input
+            type="text"
+            placeholder="Enter your email address"
+            id="cuemail"
+            name="cuemail"
+            value={formData.cuemail}
+            onChange={handleChange}
+          />
+          {formErrors.cuemail && (
+            <span class="error">{formErrors.cuemail}</span>
+          )}
+        </div>
+
+        <div class="form-field">
+          <label htmlFor="cuabout">Your Requirement:</label>
+          <textarea
+            placeholder="Enter your query"
+            id="cuabout"
+            name="cuabout"
+            value={formData.cuabout}
+            onChange={handleChange}
+            rows={4}
+          ></textarea>
+          {formErrors.cuabout && (
+            <span class="error">{formErrors.cuabout}</span>
+          )}
+        </div>
 
         <input
           type="submit"
