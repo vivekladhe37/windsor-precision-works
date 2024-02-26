@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "../Styles/Contact.css";
+import Footer from "./Footer";
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -222,7 +223,7 @@ function Contact() {
             <br></br>Windsor, ON N8T 1J9
             <br></br>Canada
             <br></br>
-            <br></br>519-721-4143
+            <br></br>+1 519-800-8080
             <br></br>
             <a href="mailTo:info@precisionworks.ca">info@precisionworks.ca</a>
           </p>
@@ -237,6 +238,7 @@ function Contact() {
           ></iframe>
         </div>
       </div>
+      <Footer />
     </div>
   );
 }

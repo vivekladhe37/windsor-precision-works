@@ -4,6 +4,7 @@ import React from "react";
 import "../Styles/Home.css";
 import aboutUsImage from "../Images/about_us.jpg";
 import cncvideo from "../Videos/cnc-intro-video.mp4";
+import Footer from "./Footer";
 
 function Home() {
   return (
@@ -55,7 +56,7 @@ function Home() {
               <br></br>Windsor, ON N8T 1J9
               <br></br>Canada
               <br></br>
-              <br></br>519-721-4143
+              <br></br>+1 519-800-8080
               <br></br>
               <a href="mailTo:info@precisionworks.ca">info@precisionworks.ca</a>
             </p>
@@ -71,6 +72,7 @@ function Home() {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 }
