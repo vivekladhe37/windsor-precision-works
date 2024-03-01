@@ -59,13 +59,15 @@ nav {
   align-items: center;  
   transition: transform 0.3s ease-in-out;
   text-align: center; /* Center the navigation links */
+  justify-content: right;
+  font-size: 15px;
 }
 
 nav a {
   display: block;
   padding: 20px 15px; /* Adjust padding */
   color: var(--textColor);
-  font-size: 18px; /* Adjust font size */
+  font-size: 23px; /* Adjust font size */
   transition: color 0.3s ease-in-out;
   margin: 15px 0; /* Add margin for spacing */
 }
@@ -165,4 +167,16 @@ header .nav-btn {
     margin-right: 1%;
   }
 }
+
+@media only screen and (min-width: 769px) {
+  nav {
+    justify-content: flex-end; /* Align navigation links to the right */
+    margin-right: 20px; /* Add margin to the right of navigation links */
+  }
+
+  header .nav-btn {
+    display: none; /* Hide hamburger menu button for normal screen size */
+  }
+}
+
 

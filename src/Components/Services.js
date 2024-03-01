@@ -162,7 +162,6 @@ function Services() {
             <img src={qualitycontrol} alt="seventh-industry"></img>
             <div className="industries-container-text">
               <h1>QUALITY CONTROL</h1>
-
               <ul>
                 <li>
                   <strong>
@@ -189,7 +188,6 @@ function Services() {
             <img src={outsourcedcapabilities} alt="eighth-industry"></img>
             <div className="industries-container-text">
               <h1>OUTSOURCED CAPABILITIES</h1>
-
               <ul>
                 <li>
                   <strong>
@@ -199,7 +197,6 @@ function Services() {
                 <li>
                   <strong>Laser cutting & etching</strong>
                 </li>
-
                 <li>
                   <strong>Waterjet cutting</strong>
                 </li>
