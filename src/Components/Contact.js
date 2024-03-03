@@ -237,13 +237,6 @@ function Contact() {
           )}
         </div>
 
-        {/* File attachment field */}
-        <div className="form-field">
-          <label htmlFor="file">Attachment:</label>
-          <input type="file" id="file" name="file" onChange={handleChange} />
-          {formErrors.file && <span className="error">{formErrors.file}</span>}
-        </div>
-
         <input
           type="submit"
           id="cusubmit"
