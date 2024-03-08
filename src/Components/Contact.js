@@ -9,7 +9,6 @@ function Contact() {
     conumber: "",
     cuemail: "",
     cuabout: "",
-    file: null, // New state for file attachment
   });
 
   const [formErrors, setFormErrors] = useState({
@@ -18,24 +17,15 @@ function Contact() {
     conumber: "",
     cuemail: "",
     cuabout: "",
-    file: "", // New state for file attachment error
   });
 
   const [isLoading, setIsLoading] = useState(false);
 
   const handleChange = (e) => {
-    // Handle file input separately
-    if (e.target.name === "file") {
-      setFormData({
-        ...formData,
-        [e.target.name]: e.target.files[0],
-      });
-    } else {
-      setFormData({
-        ...formData,
-        [e.target.name]: e.target.value,
-      });
-    }
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
 
     // Clear the error message when the user starts typing
     setFormErrors({
@@ -85,18 +75,6 @@ function Contact() {
       isValid = false;
     }
 
-    // Validation for file attachment if file is selected
-    if (
-      formData.file &&
-      !["image/jpeg", "image/png", "application/pdf"].includes(
-        formData.file.type
-      )
-    ) {
-      newFormErrors.file =
-        "Invalid file type. Please select a JPG, PNG, or PDF file.";
-      isValid = false;
-    }
-
     setFormErrors(newFormErrors);
 
     return isValid;
@@ -116,17 +94,12 @@ function Contact() {
       "https://rox0oo6f4k.execute-api.ca-central-1.amazonaws.com/sendEmail";
 
     try {
-      const formDataToSend = new FormData();
-      formDataToSend.append("file", formData.file);
-      formDataToSend.append("cuname", formData.cuname);
-      formDataToSend.append("coname", formData.coname);
-      formDataToSend.append("conumber", formData.conumber);
-      formDataToSend.append("cuemail", formData.cuemail);
-      formDataToSend.append("cuabout", formData.cuabout);
-
       const response = await fetch(serverUrl, {
         method: "POST",
-        body: formDataToSend,
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
       });
 
       if (response.status === 200) {
@@ -139,7 +112,6 @@ function Contact() {
           conumber: "",
           cuemail: "",
           cuabout: "",
-          file: null,
         });
       } else {
         alert("Error submitting form. Please try again later.");
@@ -161,8 +133,8 @@ function Contact() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="form-group">
-        <div className="form-field">
+      <form onSubmit={handleSubmit} class="form-group">
+        <div class="form-field">
           <label htmlFor="cuname">Name:</label>
           <input
             type="text"
@@ -172,12 +144,10 @@ function Contact() {
             value={formData.cuname}
             onChange={handleChange}
           />
-          {formErrors.cuname && (
-            <span className="error">{formErrors.cuname}</span>
-          )}
+          {formErrors.cuname && <span class="error">{formErrors.cuname}</span>}
         </div>
 
-        <div className="form-field">
+        <div class="form-field">
           <label htmlFor="coname">Company Name:</label>
           <input
             type="text"
@@ -187,12 +157,10 @@ function Contact() {
             value={formData.coname}
             onChange={handleChange}
           />
-          {formErrors.coname && (
-            <span className="error">{formErrors.coname}</span>
-          )}
+          {formErrors.coname && <span class="error">{formErrors.coname}</span>}
         </div>
 
-        <div className="form-field">
+        <div class="form-field">
           <label htmlFor="conumber">Contact Number:</label>
           <input
             type="text"
@@ -203,11 +171,11 @@ function Contact() {
             onChange={handleChange}
           />
           {formErrors.conumber && (
-            <span className="error">{formErrors.conumber}</span>
+            <span class="error">{formErrors.conumber}</span>
           )}
         </div>
 
-        <div className="form-field">
+        <div class="form-field">
           <label htmlFor="cuemail">Email Address:</label>
           <input
             type="text"
@@ -218,11 +186,11 @@ function Contact() {
             onChange={handleChange}
           />
           {formErrors.cuemail && (
-            <span className="error">{formErrors.cuemail}</span>
+            <span class="error">{formErrors.cuemail}</span>
           )}
         </div>
 
-        <div className="form-field">
+        <div class="form-field">
           <label htmlFor="cuabout">Your Requirement:</label>
           <textarea
             placeholder="Enter your query"
@@ -233,7 +201,7 @@ function Contact() {
             rows={4}
           ></textarea>
           {formErrors.cuabout && (
-            <span className="error">{formErrors.cuabout}</span>
+            <span class="error">{formErrors.cuabout}</span>
           )}
         </div>
 
@@ -251,16 +219,12 @@ function Contact() {
           <h1>CONTACT INFO</h1>
           <p>
             <strong>Windsor Precision Works</strong>
-            <br />
-            6240 Hawthorne Drive
-            <br />
-            Windsor, ON N8T 1J9
-            <br />
-            Canada
-            <br />
-            <br />
-            +1 519-800-8080
-            <br />
+            <br></br>6240 Hawthorne Drive
+            <br></br>Windsor, ON N8T 1J9
+            <br></br>Canada
+            <br></br>
+            <br></br>+1 519-800-8080
+            <br></br>
             <a href="mailTo:info@precisionworks.ca">info@precisionworks.ca</a>
           </p>
         </div>
