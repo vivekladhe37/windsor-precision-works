@@ -44,6 +44,21 @@ function Navbar() {
           <Link to="/contact" onClick={closeNavbar}>
             Contact Us
           </Link>
+          <Link
+            to="/contact"
+            onClick={closeNavbar}
+            style={{
+              backgroundColor: "#000000",
+              color: "var(--mainColor)",
+              padding: "15px 30px",
+              borderRadius: "5px",
+              fontWeight: "bold",
+              transition:
+                "background-color 0.3s ease-in-out, color 0.3s ease-in-out",
+            }}
+          >
+            Get a Quote
+          </Link>
           {/* Close Button */}
           <button className="nav-btn nav-close-btn" onClick={toggleNavbar}>
             <FaTimes />
