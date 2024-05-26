@@ -69,7 +69,7 @@ function Industries() {
                 <br></br>Windsor, ON N8T 1J9
                 <br></br>Canada
                 <br></br>
-                <br></br>+1 519 721-4143
+                <br></br>+1 519 800-8080
                 <br></br>
                 <a href="mailTo:info@precisionworks.ca">
                   info@precisionworks.ca
