@@ -1,99 +1,154 @@
-/* Home.css */
-
-
-
-.home-container h2{
-  text-align: center;
-  padding-top: 15px;
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-.about-us {
-  padding-top: 15px;
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
-.about-us h2 {
-  text-align: center;
-  color: #333; /* Choose a suitable color */
-  padding-bottom: 10px;
-}
+.home-container { background-color: #f5f5f7; }
 
-.about-us-flexcontainer {
-  display: flex;
-  flex-direction: column; /* Change to column for small screens */
-  align-items: center;
-  justify-content: center;
-}
-
-.about-us-pic {
-  max-width: 100%; /* Make the image full-width for small screens */
-  height: auto;
-  border-radius: 8px; /* Add a border radius for a rounded look */
-  margin-bottom: 20px; /* Add margin for spacing */
-}
-
-.about-us-text {
-  max-width: 100%; /* Make the text full-width for small screens */
-  padding: 0 20px;
-  text-align: left;
-}
-
-.about-us-text p {
-  font-size: 15px;
-  line-height: 1.5;
-  color: black; /* Choose a suitable color */
-  text-align: justify;
-}
-
+/* ── Hero ── */
 .video-container {
+  position: relative;
   width: 100%;
-  max-height: 500px;
-  margin: 0;
-  padding: 0;
-  overflow: hidden; /* Ensure no overflow issues */
+  height: 100vh;
+  min-height: 560px;
+  overflow: hidden;
+  background: #000;
 }
 
 .cnc-intro-video {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.38;
+  animation: fadeIn 1.2s ease forwards;
 }
 
-
-@media only screen and (min-width: 768px) {
-  .about-us-flexcontainer {
-    flex-direction: row; /* Change back to row for larger screens */
-  }
-
-  .about-us-pic {
-    max-width: 50%;
-    margin-bottom: 0; /* Remove margin for larger screens */
-  }
-
-  .about-us-text {
-    max-width: 50%;
-  }
-}
-
-
-.get-in-touch {
+.video-overlay {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 40px 20px; /* Increased padding for better spacing */
-  margin: 20px 0;
   text-align: center;
-  position: relative;
+  padding: 24px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.65) 100%);
 }
 
-/* Responsive Styles for Get in Touch Section */
+.video-overlay h1 {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(2.4rem, 5.5vw, 4.8rem);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -1px;
+  line-height: 1.08;
+  margin-bottom: 20px;
+  animation: fadeUp 0.9s 0.2s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+.video-overlay p {
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  color: rgba(255,255,255,0.78);
+  max-width: 560px;
+  margin-bottom: 44px;
+  line-height: 1.75;
+  font-weight: 300;
+  animation: fadeUp 0.9s 0.4s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+.hero-cta {
+  display: inline-block;
+  background: #fff;
+  color: #000;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.1px;
+  padding: 16px 44px;
+  border-radius: 100px;
+  transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+  animation: fadeUp 0.9s 0.6s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+.hero-cta:hover {
+  background: #c8a951;
+  color: #000;
+  transform: scale(1.04);
+  box-shadow: 0 12px 40px rgba(200,169,81,0.45);
+}
+
+/* ── About Us ── */
+.about-us {
+  max-width: 1200px;
+  margin: 100px auto;
+  padding: 0 40px;
+}
+
+.about-us h2 {
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 700;
+  color: #1d1d1f;
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+}
+
+.section-divider {
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, #c8a951, #e0bc62);
+  margin: 0 auto 52px;
+  border-radius: 2px;
+}
+
+.about-us-flexcontainer {
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+  align-items: stretch;
+}
+
+.about-us-pic {
+  width: 100%;
+  max-width: 520px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.14);
+  transition: transform 0.5s cubic-bezier(0.4,0,0.2,1), box-shadow 0.5s;
+}
+
+.about-us-pic:hover {
+  transform: scale(1.02) translateY(-4px);
+  box-shadow: 0 36px 80px rgba(0,0,0,0.2);
+}
+
+.about-us-text p {
+  font-size: 1.05rem;
+  line-height: 1.95;
+  color: #6e6e73;
+  font-weight: 400;
+}
+
+
+
+@media (max-width: 767px) {
+  .about-us { margin: 60px auto; padding: 0 20px; }
+  .about-us h2 { font-size: 1.8rem; }
+  .about-us-pic { height: auto; max-width: 100%; border-radius: 16px; }
+}
+
 @media (min-width: 768px) {
-  .get-in-touch {
-      flex-direction: row;
-  }
-}
-
-.contact-us {
-  margin-top: 40px;
-  border-top: 2px solid #333; /* Use a darker border color for better contrast */
-  padding-top: 40px;
+  .about-us-flexcontainer { flex-direction: row; align-items: stretch; }
+  .about-us-pic { max-width: 46%; height: auto; min-height: 400px; }
+  .about-us-text { flex: 1; padding-top: 8px; }
+  .get-in-touch { flex-direction: row; align-items: stretch; }
 }

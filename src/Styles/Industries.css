@@ -1,68 +1,123 @@
-/* Industries Section */
-.industries {
-  padding: 40px 20px;
-  opacity: 0;
-  transition: opacity 1s ease-in-out;
-  }
-
-.industries.loaded {
-  opacity: 1;
-}
-  
-.industries-container-first {
-  display: flex;
-  justify-content: space-evenly;
-  padding-top: 20px;
-  overflow: hidden;
-  flex-wrap: wrap;
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
+.industries-page { background-color: #f5f5f7; }
 
-
-.industries-container-item img{
-  height: 300px;
-  width: 300px;
-}
-
-
-.industries-container-second {
-  display: flex;
-  justify-content: space-evenly;
-  padding-top: 40px;
-  overflow: hidden;
-  flex-wrap: wrap;
-}
-
-.industries-container-text h1{
-  font-size: 95%;
-}
-
-.get-in-touch {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 20px; /* Increased padding for better spacing */
-  margin: 20px 0;
+.page-hero {
+  background: #000;
+  padding: 100px 40px 88px;
   text-align: center;
   position: relative;
-  
+  overflow: hidden;
 }
 
-/* Responsive Styles for Get in Touch Section */
+.page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(200,169,81,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.page-hero h1 {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+  animation: fadeUp 0.8s 0.1s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+.section-divider {
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, #c8a951, #e0bc62);
+  margin: 16px auto 0;
+  border-radius: 2px;
+}
+
+.industries-grid-section {
+  max-width: 1280px;
+  margin: 88px auto;
+  padding: 0 40px;
+}
+
+.industries-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.industry-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 28px rgba(0,0,0,0.14);
+  cursor: default;
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), box-shadow 0.4s;
+}
+
+.industry-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.24);
+}
+
+.industry-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+
+.industry-card:hover img { transform: scale(1.08); }
+
+.industry-card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, transparent 100%);
+  padding: 28px 24px 28px;
+  transition: background 0.4s;
+}
+
+.industry-card-overlay h2 {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.2px;
+  text-align: center;
+  transition: color 0.3s;
+}
+
+.industry-card:hover .industry-card-overlay {
+  background: linear-gradient(to top, rgba(200,169,81,0.95) 0%, rgba(0,0,0,0.3) 100%);
+}
+
+.industry-card:hover .industry-card-overlay h2 {
+  color: #000;
+  font-weight: 700;
+}
+
+
+
+@media (max-width: 767px) {
+  .page-hero { padding: 64px 20px 56px; }
+  .industries-grid-section { margin: 52px auto; padding: 0 20px; }
+  .industries-grid { grid-template-columns: 1fr; gap: 16px; }
+  .industry-card img { height: 220px; }
+  .industry-card { border-radius: 14px; }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .industries-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (min-width: 768px) {
-  .get-in-touch {
-      flex-direction: row;
-  }
+  .get-in-touch { flex-direction: row; align-items: stretch; }
 }
-
-.contact-us {
-  margin-top: 40px;
-  border-top: 2px solid #333; /* Use a darker border color for better contrast */
-  padding-top: 40px;
-  max-width: 1160px;
-  margin-left: auto;
-  margin-right: auto;
-  
-}
-

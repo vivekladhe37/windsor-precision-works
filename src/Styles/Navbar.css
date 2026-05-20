@@ -1,182 +1,175 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&family=Titillium+Web:wght@300;400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Titillium+Web:wght@400;600;700&display=swap');
 
-* {
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
-}
+* { padding: 0; margin: 0; box-sizing: border-box; }
 
 :root {
-  --mainColor: white;
-  --mainColorLight: #5767aa;
-  --secondaryColor: #DB2B39;
-  --textColor: black;
+  --primary: #0a0a0f;
+  --primary-soft: #111118;
+  --accent: #c8a951;
+  --accent-light: #e0bc62;
+  --accent-glow: rgba(200,169,81,0.18);
+  --white: #ffffff;
+  --text-muted: rgba(255,255,255,0.5);
+  --surface: rgba(255,255,255,0.04);
+  --border: rgba(255,255,255,0.08);
+  --border-accent: rgba(200,169,81,0.25);
+  --radius: 12px;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
 }
 
 body {
-  font-family: 'Roboto', sans-serif;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  background-size: 100% 100%;
-  position: relative;
-  background-color: #E8E8E8;
+  font-family: 'Inter', sans-serif;
+  background-color: #f5f5f7;
+  -webkit-font-smoothing: antialiased;
 }
 
-body::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7));
-  z-index: -1;
+/* ── Top bar ── */
+.nav-email-bar {
+  background: var(--primary);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 36px;
+  padding: 0 2.5rem;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  border-bottom: 1px solid var(--border);
 }
 
+.nav-email-bar a {
+  color: var(--accent);
+  transition: color var(--transition);
+}
+.nav-email-bar a:hover { color: var(--accent-light); }
+
+/* ── Header ── */
 header {
+  position: relative;
+  z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 100px;
-  padding: 0 2rem;
-  background-color: var(--mainColor);
-  color: var(--textColor);
-  opacity: 0.9;
+  height: 72px;
+  padding: 0 2.5rem;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06), 0 4px 32px rgba(0,0,0,0.05);
+  overflow: visible;
 }
 
-.nav-logo {
-  display: flex;
-  align-items: center;
+.nav-logo img {
+  height: 56px;
+  max-width: 220px;
+  object-fit: contain;
+  transition: opacity var(--transition);
 }
-
-/* Set a background color specifically for .nav-logo within header */
-header .nav-logo {
-  background-color: transparent;
-}
+.nav-logo img:hover { opacity: 0.8; }
 
 nav {
   display: flex;
-  align-items: center;  
-  transition: transform 0.3s ease-in-out;
-  text-align: center; /* Center the navigation links */
-  justify-content: right;
-  font-size: 15px;
+  align-items: center;
+  gap: 0;
 }
 
 nav a {
   display: block;
-  padding: 20px 15px; /* Adjust padding */
-  color: var(--textColor);
-  font-size: 23px; /* Adjust font size */
-  transition: color 0.3s ease-in-out;
-  margin: 15px 0; /* Add margin for spacing */
+  padding: 8px 16px;
+  color: #1d1d1f;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: color var(--transition), background var(--transition);
+  white-space: nowrap;
+  letter-spacing: -0.1px;
+  position: relative;
 }
 
-nav a:hover {
-  color: grey;
-  text-decoration: underline;
+nav a:not(.nav-quote-btn):hover {
+  color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.nav-quote-btn {
+  background: var(--primary) !important;
+  color: #fff !important;
+  padding: 9px 22px !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  font-size: 13.5px !important;
+  margin-left: 12px !important;
+  letter-spacing: 0.2px !important;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition) !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2) !important;
+}
+
+.nav-quote-btn:hover {
+  background: var(--accent) !important;
+  color: var(--primary) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 20px rgba(200,169,81,0.4) !important;
 }
 
 header .nav-btn {
-  padding: 5px;
+  padding: 8px;
   cursor: pointer;
   background: transparent;
   border: none;
   outline: none;
-  color: var(--textColor);
+  color: var(--primary);
   visibility: hidden;
   opacity: 0;
-  font-size: 1.8rem;
+  font-size: 1.5rem;
+  border-radius: 8px;
+  transition: background var(--transition);
 }
 
-.nav-logo img {
-  height: 80px;
-  max-width: 300px;
-  width: 100%;
-}
+header .nav-btn:hover { background: rgba(0,0,0,0.06); }
 
-.nav-email-link {
-  background-color: rgb(115, 115, 164);
-  justify-content: flex-end;
-  height: 25px;
-  display: flex;
-  align-items: center;
-}
-
-.nav-email-link a {
-  color: white;
-  margin-right: 1%;
-}
-
+/* ── Mobile ── */
 @media only screen and (max-width: 768px) {
-  header .nav-btn {
-    visibility: visible;
-    opacity: 1;
-  }
+  .nav-email-bar { display: none; }
+  header .nav-btn { visibility: visible; opacity: 1; }
 
   header nav {
     flex-direction: column;
+    gap: 0;
     width: 100%;
     position: absolute;
+    top: 72px;
     left: 0;
-    background-color: var(--mainColor);
-    transform: translateY(-100%);
-    transition: transform 0.3s ease-in-out;
+    background: rgba(255,255,255,0.98);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 48px rgba(0,0,0,0.12);
+    transform: translateY(-110%);
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), visibility 0.35s;
+    padding: 12px 0 28px;
+    border-top: 1px solid rgba(200,169,81,0.3);
+    z-index: 999;
+    pointer-events: none;
+    visibility: hidden;
   }
 
-  header .nav-open {
+  header nav.nav-open {
     transform: translateY(0);
-    top: 0px;
-    opacity: 1;
-    background-color: rgba(255, 255, 255, 1); /* Darken the background color */
+    pointer-events: auto;
+    visibility: visible;
   }
 
-  header .nav-open a {
-    font-weight: bold;
-    font-size: 25px;
+  nav a { font-size: 16px; padding: 14px 28px; border-radius: 0; color: #1d1d1f; }
+  nav a:not(.nav-quote-btn):hover { background: rgba(200,169,81,0.08); }
+
+  .nav-quote-btn {
+    margin: 16px 28px 0 !important;
+    text-align: center !important;
+    border-radius: 10px !important;
+    display: block !important;
   }
 
-  nav .nav-close-btn {
-    position: absolute;
-    top: 10px;
-    right: 20px;
-    font-size: 2rem; /* Increase font size */
-    color: black; /* Set color to the main background color */
-  }
-
-  .nav-logo img {
-    height: 60px;
-    margin-right: 0;
-    object-fit: contain;
-  }
-
-  .nav-logo {
-    justify-content: left;
-  }
-
-  .nav-email-link {
-    background-color: rgb(115, 115, 164);
-    justify-content: flex-end;
-    height: 25px;
-    display: flex;
-    align-items: center;
-  }
-  
-  .nav-email-link a {
-    color: white;
-    margin-right: 1%;
-  }
+  .nav-logo img { height: 46px; }
+  header { padding: 0 1.2rem; height: 68px; }
 }
 
 @media only screen and (min-width: 769px) {
-  nav {
-    justify-content: flex-end; /* Align navigation links to the right */
-    margin-right: 20px; /* Add margin to the right of navigation links */
-  }
-
-  header .nav-btn {
-    display: none; /* Hide hamburger menu button for normal screen size */
-  }
+  header .nav-btn { display: none; }
 }
-
-

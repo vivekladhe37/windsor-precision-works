@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "../Styles/Industries.css";
+import "../Styles/ContactSection.css";
 import Footer from "./Footer";
 import industry1 from "../Images/industry1.jpg";
 import industry2 from "../Images/industry2.jpg";
@@ -8,86 +9,84 @@ import industry4 from "../Images/industry4.jpg";
 import industry5 from "../Images/industry5.jpg";
 import industry6 from "../Images/industry6.jpg";
 
-function Industries() {
-  const [loaded, setLoaded] = useState(false);
+const industries = [
+  { img: industry1, alt: "Valve and Pump", title: "Valve and Pump Manufacturer" },
+  { img: industry2, alt: "Wire and Cable", title: "Wire and Cable Extrusion" },
+  { img: industry3, alt: "Oil and Gas", title: "Oil and Gas Industries" },
+  { img: industry4, alt: "Agricultural Equipment", title: "Agricultural Equipment Manufacturer" },
+  { img: industry5, alt: "Heavy Machinery", title: "Heavy Machinery Components" },
+  { img: industry6, alt: "Automotive", title: "Automotive Components Manufacturer" },
+];
 
-  useEffect(() => {
-    setLoaded(true);
-  }, []);
-
+function ContactSection() {
   return (
-    <div>
-      <div className={`industries ${loaded ? "loaded" : ""}`}>
-        <div className="industries-container-first">
-          <div className="industries-container-item">
-            <img src={industry1} alt="first-industry"></img>
-            <div className="industries-container-text">
-              <h1>Valve and Pump Manufacturer</h1>
+    <div className="contact-us">
+      <div className="contact-us-inner">
+        <div className="contact-us-left">
+          <p className="contact-us-eyebrow">Get In Touch</p>
+          <h2 className="contact-us-heading">Let's build something<br />precise together.</h2>
+          <div className="contact-us-items">
+            <div className="contact-us-item">
+              <span className="contact-us-icon">📍</span>
+              <div>
+                <span className="contact-us-label">Address</span>
+                <span className="contact-us-value">6240 Hawthorne Drive, Windsor, ON N8T 1J9, Canada</span>
+              </div>
+            </div>
+            <div className="contact-us-item">
+              <span className="contact-us-icon">📞</span>
+              <div>
+                <span className="contact-us-label">Phone</span>
+                <span className="contact-us-value">+1 519 800-8080</span>
+              </div>
+            </div>
+            <div className="contact-us-item">
+              <span className="contact-us-icon">✉️</span>
+              <div>
+                <span className="contact-us-label">Email</span>
+                <a href="mailto:info@precisionworks.ca" className="contact-us-value contact-us-link">info@precisionworks.ca</a>
+              </div>
             </div>
           </div>
-          <div className="industries-container-item">
-            <img src={industry2} alt="second-industry"></img>
-            <div className="industries-container-text">
-              <h1>Wire and Cable Extrusion</h1>
-            </div>
-          </div>
-          <div className="industries-container-item">
-            <img src={industry3} alt="third-industry"></img>
-            <div className="industries-container-text">
-              <h1>Oil and Gas Industries</h1>
-            </div>
-          </div>
+          <a href="/contact" className="contact-us-cta">Send Us a Message</a>
         </div>
-        <div className="industries-container-second">
-          <div className="industries-container-item">
-            <img src={industry4} alt="fourth-industry"></img>
-            <div className="industries-container-text">
-              <h1>Agricultural Equipment Manufacturer</h1>
-            </div>
-          </div>
-          <div className="industries-container-item">
-            <img src={industry5} alt="fifth-industry"></img>
-            <div className="industries-container-text">
-              <h1>Heavy Machinery Components</h1>
-            </div>
-          </div>
-          <div className="industries-container-item">
-            <img src={industry6} alt="sixth-industry"></img>
-            <div className="industries-container-text">
-              <h1>Automotive Components Manufacturer</h1>
-            </div>
-          </div>
-        </div>
-        <div className="contact-us">
-          <h1>GET IN TOUCH</h1>
-          <div className="get-in-touch">
-            <div className="address-sec">
-              <h1>CONTACT INFO</h1>
-              <p>
-                <strong>Windsor Precision Works</strong>
-                <br></br>6240 Hawthorne Drive
-                <br></br>Windsor, ON N8T 1J9
-                <br></br>Canada
-                <br></br>
-                <br></br>+1 519 800-8080
-                <br></br>
-                <a href="mailTo:info@precisionworks.ca">
-                  info@precisionworks.ca
-                </a>
-              </p>
-            </div>
-            <div className="container-map">
-              <h1>LOCATE US</h1>
-              <iframe
-                title="Google Maps Locator"
-                height="300cm"
-                width="100%"
-                src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=6240%20Hawthorne%20Drive+(Windsor%20Precision%20Works)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
-              ></iframe>
-            </div>
-          </div>
+        <div className="contact-us-map">
+          <iframe
+            title="Google Maps Locator"
+            src="https://maps.google.com/maps?width=100%25&height=600&hl=en&q=6240+Hawthorne+Dr,+Windsor,+ON+N8T+1J9,+Canada&t=&z=16&ie=UTF8&iwloc=B&output=embed"
+            style={{ width: "100%", height: "100%", border: 0, display: "block" }}
+          ></iframe>
         </div>
       </div>
+    </div>
+  );
+}
+
+function Industries() {
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => { setLoaded(true); }, []);
+
+  return (
+    <div className="industries-page">
+      <div className="page-hero">
+        <h1>INDUSTRIES WE SERVE</h1>
+        <div className="section-divider"></div>
+      </div>
+
+      <div className="industries-grid-section" style={{ opacity: loaded ? 1 : 0, transition: "opacity 0.8s ease" }}>
+        <div className="industries-grid">
+          {industries.map((ind) => (
+            <div className="industry-card" key={ind.title}>
+              <img src={ind.img} alt={ind.alt} />
+              <div className="industry-card-overlay">
+                <h2>{ind.title}</h2>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <ContactSection />
       <Footer />
     </div>
   );

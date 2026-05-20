@@ -33,6 +33,14 @@
     <priority>0.7</priority>
   </url>
 
+  <!-- Capabilities Page -->
+  <url>
+    <loc>https://www.precisionworks.ca/capabilities</loc>
+    <lastmod>2024-02-25T09:45:00Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <!-- Other Pages... -->
 
 </urlset>

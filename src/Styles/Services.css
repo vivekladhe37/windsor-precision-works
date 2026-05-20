@@ -1,93 +1,138 @@
-/* Industries Section */
-.industries {
-  padding: 40px 20px;
-  opacity: 0;
-  transition: opacity 1s ease-in-out;
-  }
-
-.industries.loaded {
-  opacity: 1;
-}
-  
-.industries-container-first {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-evenly;
-  padding-top: 20px;
-  overflow: hidden;
-  
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-.industries-container-item img{
-  height: 300px;
-  width: 300px;
-  
-}
+.services-page { background-color: #f5f5f7; }
 
-
-.industries-container-second {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-evenly;
-  padding-top: 40px;
-  overflow: hidden;
-}
-
-.industries-container-third {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-evenly;
-  padding-top: 40px;
-  overflow: hidden;
-}
-
-.services-intro{
-  padding-left: 12%;
-  padding-right: 12%;
-  text-align: justify;
-  background-color: #cce0ff;
-}
-
-.industries-container-text h1{
-  font-size: 95%;
-  padding-bottom: 4%;
-}
-
-.industries-container-text {
-  width: 300px;
-  text-align: left;
-}
-
-.industries-container-text ul{
-  list-style-position:initial;
-  padding-left: 4%;
-}
-
-.industries-container-text li {
-  font-size: 95%;
-}
-
-
-.get-in-touch {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 20px; /* Increased padding for better spacing */
-  margin: 20px 0;
+/* ── Hero ── */
+.page-hero {
+  background: #000;
+  padding: 100px 40px 88px;
   text-align: center;
   position: relative;
+  overflow: hidden;
 }
 
-/* Responsive Styles for Get in Touch Section */
+.page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(200,169,81,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.page-hero h1 {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+  animation: fadeUp 0.8s 0.1s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+.page-hero p {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.55);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.8;
+  font-weight: 300;
+  animation: fadeUp 0.8s 0.25s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+.section-divider {
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, #c8a951, #e0bc62);
+  margin: 16px auto 0;
+  border-radius: 2px;
+}
+
+/* ── Grid ── */
+.services-grid-section {
+  max-width: 1280px;
+  margin: 88px auto;
+  padding: 0 40px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.service-card {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), box-shadow 0.4s;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 24px 56px rgba(0,0,0,0.13);
+}
+
+.service-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+.service-card:hover img { transform: scale(1.06); }
+
+.service-card-body { padding: 24px 24px 28px; }
+
+.service-card-body h2 {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1d1d1f;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #c8a951;
+}
+
+.service-card-body ul { list-style: none; padding: 0; margin: 0; }
+
+.service-card-body li {
+  font-size: 0.85rem;
+  color: #6e6e73;
+  padding: 5px 0 5px 16px;
+  position: relative;
+  line-height: 1.6;
+}
+
+.service-card-body li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: #c8a951;
+  font-size: 0.7rem;
+  top: 7px;
+}
+
+
+
+@media (max-width: 767px) {
+  .page-hero { padding: 64px 20px 56px; }
+  .page-hero h1 { letter-spacing: -0.5px; }
+  .services-grid-section { margin: 52px auto; padding: 0 20px; }
+  .services-grid { grid-template-columns: 1fr; gap: 16px; }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (min-width: 768px) {
-  .get-in-touch {
-      flex-direction: row;
-  }
-}
-
-.contact-us {
-  margin-top: 40px;
-  border-top: 2px solid #333; /* Use a darker border color for better contrast */
-  padding-top: 40px;
+  .get-in-touch { flex-direction: row; align-items: stretch; }
 }

@@ -3,121 +3,46 @@ import "../Styles/Contact.css";
 import Footer from "./Footer";
 
 function Contact() {
-  const [formData, setFormData] = useState({
-    cuname: "",
-    coname: "",
-    conumber: "",
-    cuemail: "",
-    cuabout: "",
-  });
-
-  const [formErrors, setFormErrors] = useState({
-    cuname: "",
-    coname: "",
-    conumber: "",
-    cuemail: "",
-    cuabout: "",
-  });
-
+  const [formData, setFormData] = useState({ cuname: "", coname: "", conumber: "", cuemail: "", cuabout: "" });
+  const [formErrors, setFormErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-
-    // Clear the error message when the user starts typing
-    setFormErrors({
-      ...formErrors,
-      [e.target.name]: "",
-    });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setFormErrors({ ...formErrors, [e.target.name]: "" });
   };
 
   const validateForm = () => {
-    let isValid = true;
-    const newFormErrors = {};
-
-    // Basic validation, you can add more complex validation as needed
-    if (formData.cuname.trim() === "") {
-      newFormErrors.cuname = "Name is required";
-      isValid = false;
-    }
-
-    if (formData.coname.trim() === "") {
-      newFormErrors.coname = "Company name is required";
-      isValid = false;
-    }
-
-    const contactNumberRegex = /^\d+$/;
-
-    if (formData.conumber.trim() === "") {
-      newFormErrors.conumber = "Contact number is required";
-      isValid = false;
-    } else if (!contactNumberRegex.test(formData.conumber.trim())) {
-      newFormErrors.conumber = "Contact number must contain only numbers";
-      isValid = false;
-    } else if (formData.conumber.trim().length !== 10) {
-      newFormErrors.conumber = "Contact number must be 10 digits long";
-      isValid = false;
-    }
-
-    if (!formData.cuemail.trim()) {
-      newFormErrors.cuemail = "Email is required";
-      isValid = false;
-    } else if (!/\S+@\S+\.\S+/.test(formData.cuemail.trim())) {
-      newFormErrors.cuemail = "Invalid email address";
-      isValid = false;
-    }
-
-    if (formData.cuabout.trim() === "") {
-      newFormErrors.cuabout = "Query is required";
-      isValid = false;
-    }
-
-    setFormErrors(newFormErrors);
-
-    return isValid;
+    const errors = {};
+    if (!formData.cuname.trim()) errors.cuname = "Name is required";
+    if (!formData.coname.trim()) errors.coname = "Company name is required";
+    if (!formData.conumber.trim()) errors.conumber = "Contact number is required";
+    else if (!/^\d+$/.test(formData.conumber.trim())) errors.conumber = "Contact number must contain only numbers";
+    else if (formData.conumber.trim().length !== 10) errors.conumber = "Contact number must be 10 digits";
+    if (!formData.cuemail.trim()) errors.cuemail = "Email is required";
+    else if (!/\S+@\S+\.\S+/.test(formData.cuemail.trim())) errors.cuemail = "Invalid email address";
+    if (!formData.cuabout.trim()) errors.cuabout = "Please describe your requirement";
+    setFormErrors(errors);
+    return Object.keys(errors).length === 0;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    if (!validateForm()) {
-      return;
-    }
-
+    if (!validateForm()) return;
     setIsLoading(true);
-
-    // Assuming the Express server is running on port 3000
-    const serverUrl =
-      "https://rox0oo6f4k.execute-api.ca-central-1.amazonaws.com/sendEmail";
-
     try {
-      const response = await fetch(serverUrl, {
+      const response = await fetch("https://rox0oo6f4k.execute-api.ca-central-1.amazonaws.com/sendEmail", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
-
       if (response.status === 200) {
         alert("Form submitted successfully!");
-
-        // Clear form data after successful submission
-        setFormData({
-          cuname: "",
-          coname: "",
-          conumber: "",
-          cuemail: "",
-          cuabout: "",
-        });
+        setFormData({ cuname: "", coname: "", conumber: "", cuemail: "", cuabout: "" });
       } else {
         alert("Error submitting form. Please try again later.");
       }
-    } catch (error) {
-      console.log(error);
+    } catch {
       alert("Network error. Please try again later.");
     } finally {
       setIsLoading(false);
@@ -125,119 +50,72 @@ function Contact() {
   };
 
   return (
-    <div className={`container-form ${isLoading ? "blur" : ""}`}>
-      <h2>CONTACT US</h2>
-      {isLoading && (
-        <div className="loader-container">
-          <div className="loader"></div>
-        </div>
-      )}
+    <div className="contact-page">
+      <div className="page-hero">
+        <h1>CONTACT US</h1>
+        <div className="section-divider"></div>
+      </div>
 
-      <form onSubmit={handleSubmit} class="form-group">
-        <div class="form-field">
-          <label htmlFor="cuname">Name:</label>
-          <input
-            type="text"
-            placeholder="Enter your name"
-            id="cuname"
-            name="cuname"
-            value={formData.cuname}
-            onChange={handleChange}
-          />
-          {formErrors.cuname && <span class="error">{formErrors.cuname}</span>}
-        </div>
+      {isLoading && <div className="loader-container"><div className="loader"></div></div>}
 
-        <div class="form-field">
-          <label htmlFor="coname">Company Name:</label>
-          <input
-            type="text"
-            placeholder="Company Name"
-            id="coname"
-            name="coname"
-            value={formData.coname}
-            onChange={handleChange}
-          />
-          {formErrors.coname && <span class="error">{formErrors.coname}</span>}
-        </div>
-
-        <div class="form-field">
-          <label htmlFor="conumber">Contact Number:</label>
-          <input
-            type="text"
-            placeholder="Enter your contact number"
-            id="conumber"
-            name="conumber"
-            value={formData.conumber}
-            onChange={handleChange}
-          />
-          {formErrors.conumber && (
-            <span class="error">{formErrors.conumber}</span>
-          )}
+      <div className={`contact-layout ${isLoading ? "blur" : ""}`}>
+        <div className="form-card">
+          <h2>Send Us a Message</h2>
+          <form onSubmit={handleSubmit}>
+            <div className="form-field">
+              <label htmlFor="cuname">Your Name</label>
+              <input type="text" placeholder="John Smith" id="cuname" name="cuname" value={formData.cuname} onChange={handleChange} />
+              {formErrors.cuname && <span className="error">{formErrors.cuname}</span>}
+            </div>
+            <div className="form-field">
+              <label htmlFor="coname">Company Name</label>
+              <input type="text" placeholder="Acme Corp" id="coname" name="coname" value={formData.coname} onChange={handleChange} />
+              {formErrors.coname && <span className="error">{formErrors.coname}</span>}
+            </div>
+            <div className="form-field">
+              <label htmlFor="conumber">Phone Number</label>
+              <input type="text" placeholder="5191234567" id="conumber" name="conumber" value={formData.conumber} onChange={handleChange} />
+              {formErrors.conumber && <span className="error">{formErrors.conumber}</span>}
+            </div>
+            <div className="form-field">
+              <label htmlFor="cuemail">Email Address</label>
+              <input type="text" placeholder="you@company.com" id="cuemail" name="cuemail" value={formData.cuemail} onChange={handleChange} />
+              {formErrors.cuemail && <span className="error">{formErrors.cuemail}</span>}
+            </div>
+            <div className="form-field">
+              <label htmlFor="cuabout">Your Requirement</label>
+              <textarea placeholder="Describe your project or inquiry..." id="cuabout" name="cuabout" value={formData.cuabout} onChange={handleChange} rows={4}></textarea>
+              {formErrors.cuabout && <span className="error">{formErrors.cuabout}</span>}
+            </div>
+            <input type="submit" value={isLoading ? "Sending..." : "Send Message"} disabled={isLoading} />
+          </form>
         </div>
 
-        <div class="form-field">
-          <label htmlFor="cuemail">Email Address:</label>
-          <input
-            type="text"
-            placeholder="Enter your email address"
-            id="cuemail"
-            name="cuemail"
-            value={formData.cuemail}
-            onChange={handleChange}
-          />
-          {formErrors.cuemail && (
-            <span class="error">{formErrors.cuemail}</span>
-          )}
-        </div>
-
-        <div class="form-field">
-          <label htmlFor="cuabout">Your Requirement:</label>
-          <textarea
-            placeholder="Enter your query"
-            id="cuabout"
-            name="cuabout"
-            value={formData.cuabout}
-            onChange={handleChange}
-            rows={4}
-          ></textarea>
-          {formErrors.cuabout && (
-            <span class="error">{formErrors.cuabout}</span>
-          )}
-        </div>
-
-        <input
-          type="submit"
-          id="cusubmit"
-          name="cusubmit"
-          value="Submit"
-          disabled={isLoading}
-        />
-      </form>
-
-      <div className="location">
-        <div className="address-sec">
-          <h1>CONTACT INFO</h1>
-          <p>
-            <strong>Windsor Precision Works</strong>
-            <br></br>6240 Hawthorne Drive
-            <br></br>Windsor, ON N8T 1J9
-            <br></br>Canada
-            <br></br>
-            <br></br>+1 519 800-8080
-            <br></br>
-            <a href="mailTo:info@precisionworks.ca">info@precisionworks.ca</a>
-          </p>
-        </div>
-        <div className="container-map">
-          <h1>LOCATE US</h1>
-          <iframe
-            title="Google Maps Locator"
-            height="300cm"
-            width="100%"
-            src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=6240%20Hawthorne%20Drive+(Windsor%20Precision%20Works)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
-          ></iframe>
+        <div className="info-card">
+          <div className="info-block">
+            <h3>CONTACT INFO</h3>
+            <p>
+              <strong style={{ color: "#fff" }}>Windsor Precision Works</strong><br />
+              6240 Hawthorne Drive<br />
+              Windsor, ON N8T 1J9<br />
+              Canada<br /><br />
+              +1 519 800-8080<br />
+              <a href="mailto:info@precisionworks.ca">info@precisionworks.ca</a>
+            </p>
+          </div>
+          <div className="info-block">
+            <h3>LOCATE US</h3>
+            <div className="map-wrapper">
+              <iframe
+                title="Google Maps Locator"
+                style={{ width: "100%", height: "100%", minHeight: "200px", display: "block" }}
+                src="https://maps.google.com/maps?width=100%25&height=600&hl=en&q=6240+Hawthorne+Dr,+Windsor,+ON+N8T+1J9,+Canada&t=&z=16&ie=UTF8&iwloc=B&output=embed"
+              ></iframe>
+            </div>
+          </div>
         </div>
       </div>
+
       <Footer />
     </div>
   );

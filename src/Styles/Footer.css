@@ -1,56 +1,78 @@
-/* Footer styles */
-
 footer {
-  background-color: #333;
-  color: #fff;
-  padding: 20px;
+  background: #000;
+  color: rgba(255,255,255,0.5);
+  padding: 72px 40px 32px;
+  border-top: 1px solid rgba(255,255,255,0.08);
 }
 
-.footer-content {
+.footer-inner {
   max-width: 1200px;
   margin: 0 auto;
   display: flex;
+  flex-wrap: wrap;
+  gap: 52px;
+  justify-content: space-between;
+  padding-bottom: 44px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.footer-brand { max-width: 280px; }
+
+.footer-brand strong {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.2px;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.footer-accent { color: #c8a951; }
+
+.footer-brand p {
+  font-size: 0.85rem;
+  line-height: 1.9;
+  color: rgba(255,255,255,0.38);
+}
+
+.footer-links-col h4 {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.footer-links-col ul { list-style: none; padding: 0; margin: 0; }
+.footer-links-col li { margin-bottom: 12px; font-size: 0.88rem; }
+
+.footer-links-col a {
+  color: rgba(255,255,255,0.5);
+  transition: color 0.2s;
+}
+
+.footer-links-col a:hover { color: #c8a951; }
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 28px auto 0;
+  display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.25);
 }
 
-.footer-links {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
+.footer-bottom a { color: rgba(255,255,255,0.25); transition: color 0.2s; }
+.footer-bottom a:hover { color: #c8a951; }
 
-.footer-links li {
-  display: inline-block;
-  margin-right: 10px;
-}
-
-.footer-links li:last-child {
-  margin-right: 0;
-}
-
-.footer-links a {
-  color: #fff;
-  text-decoration: none;
-}
-
-/* Media query for small screens */
-@media screen and (max-width: 768px) {
-  .footer-content {
-      flex-direction: column;
-      text-align: center;
-  }
-
-  .footer-links {
-      margin-top: 10px;
-  }
-
-  .footer-links li {
-      display: block;
-      margin-bottom: 10px;
-  }
-
-  .footer-links li:last-child {
-      margin-bottom: 0;
-  }
+@media (max-width: 600px) {
+  footer { padding: 52px 20px 28px; }
+  .footer-inner { flex-direction: column; gap: 36px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
 }
