@@ -18,7 +18,6 @@ A production-grade React web application built for **Windsor Precision Works Inc
 - [Deployment](#deployment)
 - [SEO & Performance](#seo--performance)
 - [Local Development](#local-development)
-- [Environment Variables](#environment-variables)
 
 ---
 
@@ -42,14 +41,13 @@ This project delivers a fully responsive, multi-page business website for a loca
 | Styling | Custom CSS (component-scoped, responsive) |
 | Icons | react-icons (Font Awesome) |
 | Build Tool | Create React App (react-scripts 5) |
-| Hosting | Netlify (static site) |
+| Hosting | AWS S3 (static site) |
 | Backend API | AWS Lambda (Python 3.x) |
 | API Gateway | AWS API Gateway (HTTP API) |
 | Notifications | AWS SNS (Simple Notification Service) |
 | CDN | AWS CloudFront |
 | SSL/TLS | AWS Certificate Manager |
-| DNS | Google Domains → CloudFront |
-| Storage | AWS S3 |
+| DNS | Squarespace (CNAME → CloudFront) |
 | IAM | AWS IAM (Lambda execution role) |
 
 ---
@@ -64,7 +62,7 @@ This project delivers a fully responsive, multi-page business website for a loca
                     HTTPS (precisionworks.ca)
                                │
                 ┌──────────────▼──────────────┐
-                │      Google Domains (DNS)     │
+                │     Squarespace (DNS)         │
                 │   CNAME → CloudFront Dist.   │
                 └──────────────┬──────────────┘
                                │
@@ -77,7 +75,7 @@ This project delivers a fully responsive, multi-page business website for a loca
               ┌────────────────┼────────────────┐
               │                                 │
    ┌──────────▼──────────┐          ┌──────────▼──────────┐
-   │   Netlify (Static)   │          │  AWS API Gateway     │
+   │      AWS S3          │          │  AWS API Gateway     │
    │   React SPA Build    │          │  (HTTP API)          │
    │   /build output      │          │  /sendEmail endpoint │
    └──────────────────────┘          └──────────┬──────────┘
@@ -106,34 +104,36 @@ This project delivers a fully responsive, multi-page business website for a loca
 
 ### Services Used
 
-1. **AWS Lambda** (`ca-central-1`)
+1. **AWS S3**
+   - Hosts the static React build output (`/build`)
+   - Configured for static website hosting
+
+2. **AWS Lambda** (`ca-central-1`)
    - Runtime: Python 3.x
    - Handles contact form submissions
    - Parses POST request body and publishes to SNS
    - Handles CORS preflight (OPTIONS) requests
    - Returns appropriate HTTP status codes with CORS headers
 
-2. **AWS API Gateway** (HTTP API)
+3. **AWS API Gateway** (HTTP API)
    - Endpoint: `https://rox0oo6f4k.execute-api.ca-central-1.amazonaws.com/sendEmail`
    - Methods: `POST` (form submission), `OPTIONS` (CORS preflight)
    - Integrated with Lambda function
 
-3. **AWS SNS** (Simple Notification Service)
+4. **AWS SNS** (Simple Notification Service)
    - Topic ARN: `arn:aws:sns:ca-central-1:339712995714:forward_email_from_website`
    - Forwards form submissions as email notifications to the business owner
    - Subject line includes the submitter's name
 
-4. **AWS CloudFront**
+5. **AWS CloudFront**
    - CDN distribution for the production site
    - SSL termination with custom domain certificate
    - Global edge caching for performance
+   - Origin points to S3 static site
 
-5. **AWS Certificate Manager**
+6. **AWS Certificate Manager**
    - SSL/TLS certificate for `precisionworks.ca` and `www.precisionworks.ca`
    - Attached to CloudFront distribution
-
-6. **AWS S3**
-   - Static asset storage (if applicable for build artifacts)
 
 7. **AWS IAM**
    - Lambda execution role with SNS publish permissions
@@ -168,16 +168,13 @@ windsor-precision-works/
 │   │   ├── Capabilities.js # Equipment list + capabilities overview
 │   │   ├── Industries.js   # 6 industry cards with hover effects
 │   │   ├── Contact.js      # Contact form with validation
-│   │   ├── Footer.js       # Shared footer component
-│   │   └── Routes.js       # Route definitions (legacy/sitemap gen)
+│   │   └── Footer.js       # Shared footer component
 │   ├── Styles/             # Component-scoped CSS files
 │   ├── Images/             # Optimized industry/service images
 │   ├── Videos/             # Hero background video (CNC intro)
 │   ├── App.js              # Root component with React Router
 │   ├── index.js            # ReactDOM entry point
 │   └── index.css           # Global styles + CSS variables
-├── server.js               # Express server (legacy/development)
-├── netlify.toml            # Netlify build configuration
 ├── package.json            # Dependencies and scripts
 └── .gitignore              # Git ignore rules
 ```
@@ -229,11 +226,10 @@ windsor-precision-works/
 
 ## Deployment
 
-### Frontend (Netlify)
+### Frontend (AWS)
 - Build command: `npm run build`
-- Publish directory: `build`
-- Auto-deploys on git push
-- Configuration in `netlify.toml`
+- Upload `build/` output to S3 bucket configured for static website hosting
+- CloudFront distribution points to S3 as origin
 
 ### Backend (AWS)
 - Lambda function deployed in `ca-central-1` region
@@ -241,7 +237,7 @@ windsor-precision-works/
 - SNS topic subscribed to business email
 
 ### DNS & SSL
-- Domain registered via Google Domains
+- Domain registered via Squarespace
 - CNAME record pointing to CloudFront distribution
 - SSL certificate provisioned via AWS Certificate Manager
 - CloudFront handles HTTPS termination and caching
@@ -273,21 +269,6 @@ npm start
 # Production build
 npm run build
 ```
-
----
-
-## Environment Variables
-
-For the legacy Express server (`server.js`), create a `.env` file:
-
-```env
-EMAIL_SERVICE_PROVIDER=gmail
-EMAIL_USERNAME=<your-email>
-EMAIL_PASSWORD=<your-app-password>
-RECIPIENT_EMAIL=<recipient-email>
-```
-
-> **Note:** The production contact form uses the serverless AWS Lambda + SNS architecture and does not rely on the Express server or these environment variables.
 
 ---
 
