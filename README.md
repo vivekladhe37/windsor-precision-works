@@ -116,12 +116,12 @@ This project delivers a fully responsive, multi-page business website for a loca
    - Returns appropriate HTTP status codes with CORS headers
 
 3. **AWS API Gateway** (HTTP API)
-   - Endpoint: `https://rox0oo6f4k.execute-api.ca-central-1.amazonaws.com/sendEmail`
+   - Endpoint: `https://your-api-id.execute-api.ca-central-1.amazonaws.com/sendEmail`
    - Methods: `POST` (form submission), `OPTIONS` (CORS preflight)
    - Integrated with Lambda function
 
 4. **AWS SNS** (Simple Notification Service)
-   - Topic ARN: `arn:aws:sns:ca-central-1:339712995714:forward_email_from_website`
+   - Topic ARN: `arn:aws:sns:ca-central-1:XXXXXXXXXXXX:forward_email_from_website`
    - Forwards form submissions as email notifications to the business owner
    - Subject line includes the submitter's name
 
